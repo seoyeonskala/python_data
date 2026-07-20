@@ -1,6 +1,9 @@
 from collections import Counter, defaultdict
 from functools import reduce
 import tracemalloc
+from pathlib import Path
+
+BASE_DIR = Path(__file__).parent
 
 tracemalloc.start()
 
@@ -18,7 +21,7 @@ by_path = Counter()
 by_hour = Counter()
 by_ip = Counter()
 
-for row in read_logs('python_data_0720_Day1/practice1/web_logs.csv'):
+for row in read_logs(BASE_DIR / 'web_logs.csv'):
     total += 1
     by_status[row['status']]+=1
     by_path[row['path']]+=1
@@ -35,7 +38,7 @@ def fold(acc, row):
     return acc
 
 init = {'total': 0, 'status': Counter()}
-result = reduce(fold, read_logs('skala/day_0720/python_data_0720_Day1/practice1/web_logs.csv'), init)
+result = reduce(fold, read_logs(BASE_DIR / 'web_logs.csv'), init)
 
 print('=' * 40)
 print(f'총 요청 수: {total:,}')

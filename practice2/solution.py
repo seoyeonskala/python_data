@@ -1,8 +1,10 @@
 import json
 from pydantic import BaseModel, Field, field_validator, ValidationError
+from pathlib import Path
 from typing import Annotated, List
 
-data = json.load(open('skala/day_0720/python_data_0720_Day1/practice2/api_response.json', encoding='utf-8'))
+BASE_DIR = Path(__file__).parent
+data = json.load(open(BASE_DIR / 'api_response.json', encoding='utf-8'))
 records = data['results']
 valid, invalid = [], []
 
