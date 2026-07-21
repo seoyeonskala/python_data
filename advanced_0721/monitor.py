@@ -19,7 +19,7 @@ def load_new_batch(cfg, sample_frac=0.7):
     df = pd.read_csv(cfg.data_path)
     sample =  df.sample(frac=sample_frac).reset_index(drop=True)
     # 테스트용: 요금을 일부러 확 올려서 드리프트 유발
-    sample['monthly_charges'] = sample['monthly_charges'] * 2
+    # sample['monthly_charges'] = sample['monthly_charges'] * 2
     return sample
 
 
